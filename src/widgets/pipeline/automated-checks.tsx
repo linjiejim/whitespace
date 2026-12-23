@@ -50,11 +50,12 @@ export function CheckLab() {
           </li>
         ))}
       </ul>
-      <LabControls columns={2}>
+      {/* a plain grid, not LabControls: docked to the foot of a phone, six switches would cover the results they change */}
+      <div className="grid gap-x-8 gap-y-3 px-4 py-3 @md:grid-cols-2">
         {RULES.map((r) => (
           <SwitchField key={r.id} label={r.label} hint={r.why} checked={on.includes(r.id)} onChange={(v) => setOn(v ? [...on, r.id] : on.filter((x) => x !== r.id))} />
         ))}
-      </LabControls>
+      </div>
       <LabReadouts>
         <Readout label="没过" value={`${hits.length} 处`} color={hits.length ? trace.bad : trace.good} />
       </LabReadouts>

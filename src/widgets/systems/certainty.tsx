@@ -69,9 +69,9 @@ export function ArchiveLab() {
             value={mode}
             onValueChange={(v) => reset(v as Mode)}
             options={[
-              { value: "silent", label: "没反应，过一会儿才消失" },
+              { value: "silent", label: "没反应" },
               { value: "ask", label: "每次都问" },
-              { value: "undo", label: "马上做，可以撤销" },
+              { value: "undo", label: "马上做，能撤销" },
             ]}
           />
         </ControlField>

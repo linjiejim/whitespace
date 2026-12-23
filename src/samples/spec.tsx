@@ -58,7 +58,7 @@ export function MixedCard({ s }: { s: Mixed }) {
 /** One big pair, to see the height difference. */
 export function BigPair({ s }: { s: Mixed }) {
   return (
-    <div style={{ borderBottom: `1px solid ${LINE}`, marginBottom: 16, paddingBottom: 6 }}>
+    <div style={{ background: PAPER, border: `1px solid ${LINE}`, borderRadius: 12, marginBottom: 14, padding: "2px 24px 8px" }}>
       <MixedText s={{ ...s, size: 44 }} text="重 4.8 g 用 iPhone 连" />
     </div>
   )

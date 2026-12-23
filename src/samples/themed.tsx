@@ -82,7 +82,7 @@ export function LightnessRows({ l }: { l: number }) {
     { name: "OKLCH", colors: HUES.map((h) => oklch(l / 100, 0.15, h)) },
   ]
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <div style={{ display: "grid", gap: 14, background: "#FFFFFF", border: "1px solid #E3E3E3", borderRadius: 12, padding: 18 }}>
       {rows.map((r) => (
         <Stack key={r.name} gaps={4}>
           <div style={{ fontSize: 13, color: "#666666" }}>{r.name}，亮度都是 {l}%</div>

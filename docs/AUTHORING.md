@@ -23,6 +23,7 @@
 - 内容是编的产品，不用真实产品的截图和名字。文字要像真的，不写「标题标题」。
 - 坏样张要坏得真实：每一处毛病都在真界面里见过，不夸张成笑话。
 - 裸颜色、裸字号只许出现在 `src/samples/`，设计守卫不扫这个目录。别处一律用 token。
+- 样张自己带底色。字别直接画在舞台上：课程切到深色时舞台是黑的，黑字就没了。
 - 标记：`data-k` 是会移动的零件，`data-t` 是要量的文字，`data-fill` 是算颜色的色块，`data-stack` 是要量间距的一列，靠右对齐的文字加 `data-right`。
 
 ## 数字
@@ -57,4 +58,8 @@
 
 ## 交课前
 
-`npx tsc --noEmit`、`npx vitest run`、`npm run audit` 都过；浏览器里亮暗两种主题、桌面和 390 宽各看一遍。
+- `npx tsc --noEmit`、`npx vitest run` 都过；新课要 `npm run og` 画分享卡。
+- 开着 `npm run dev` 跑 `npm run audit`（重叠、溢出）和 `node scripts/steady.mjs`、`node scripts/steady.mjs --phone`（把每个控件拨到两头，看版面会不会来回跳；顺便找没有底色的黑字）。
+- `node scripts/shots.mjs <章/课> --steps` 把改稿的每一步拼成一张图，字幕和画面逐步对一遍。再加 `--dark --phone` 看一次。
+- 改过 jim-uiux 的主题，跑 `node scripts/skins.mjs <jim-uiux 目录>` 更新「五种长相」的取值。
+- 新建章节目录后重启开发服务器，不然 Tailwind 扫不到新目录里的类名。

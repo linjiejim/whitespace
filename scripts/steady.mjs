@@ -1,6 +1,7 @@
 /**
  * Every widget keeps still: sets each control of each lesson to its ends and watches the widget's height for a few
- * frames. A size that keeps changing means the layout is chasing its own measurement. Needs `npm run dev`.
+ * frames. A size that keeps changing means the layout is chasing its own measurement. It looks in dark mode, where it
+ * also finds a sample's dark text drawn straight on the stage with nothing light behind it. Needs `npm run dev`.
  *
  *   node scripts/steady.mjs [chapter/lesson …] [--phone]        all lessons with no arguments
  */
@@ -18,7 +19,7 @@ let checked = 0
 
 async function visit(key) {
   // a window of its own: pages in the background get no animation frames
-  const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1000, height: 900 }, reducedMotion: "reduce" })
+  const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1000, height: 900 }, reducedMotion: "reduce", colorScheme: "dark" })
   const page = await context.newPage()
   page.on("pageerror", (e) => bad.push(`${key}: ${e.message}`))
   await page.goto(`http://localhost:5297/learn/${key}`)
@@ -56,6 +57,29 @@ async function visit(key) {
         await still(lab, `${name} · ${el.textContent || el.getAttribute("aria-label") || "switch"}`)
       }
       if (document.documentElement.scrollWidth - innerWidth > 1) out.push(`${name}: page scrolls sideways`)
+    }
+    // dark text with no ground of its own: on the stage it is only readable in light mode
+    const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
+    const rgba = (c) => {
+      paint.clearRect(0, 0, 1, 1)
+      paint.fillStyle = c
+      paint.fillRect(0, 0, 1, 1)
+      return paint.getImageData(0, 0, 1, 1).data
+    }
+    for (const board of document.querySelectorAll("[data-board]")) {
+      const walk = document.createTreeWalker(board, NodeFilter.SHOW_TEXT)
+      while (walk.nextNode()) {
+        const el = walk.currentNode.parentElement
+        if (!walk.currentNode.textContent.trim() || el.closest("svg")) continue
+        const [r, g, b] = rgba(getComputedStyle(el).color)
+        if (r * 0.3 + g * 0.59 + b * 0.11 > 120) continue
+        let e = el
+        while (e && e !== board.parentElement && rgba(getComputedStyle(e).backgroundColor)[3] < 200 && getComputedStyle(e).backgroundImage === "none") e = e.parentElement
+        if (!e || e === board.parentElement) {
+          out.push(`dark text on the bare stage: ${walk.currentNode.textContent.trim().slice(0, 16)}`)
+          break
+        }
+      }
     }
     return { out, n }
   })

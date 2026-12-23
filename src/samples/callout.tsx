@@ -33,7 +33,7 @@ export function CalloutCard({ c }: { c: Callout }) {
 /** The twelve steps in a row, with what is standing on each. */
 export function Scale({ colors, on }: { colors: string[]; on: Record<number, string[]> }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: 3, marginBottom: 16 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: 3, marginBottom: 16, background: PAPER, border: `1px solid ${LINE}`, borderRadius: 12, padding: 14 }}>
       {colors.map((c, i) => (
         <div key={c}>
           <div style={{ height: 34, borderRadius: 5, background: c, boxShadow: "inset 0 0 0 1px rgba(0,0,0,.08)" }} />

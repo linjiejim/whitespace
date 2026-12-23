@@ -1,5 +1,5 @@
 import { Stack, T } from "./parts"
-import { GREY, INK, LINE, PAPER, meta, title } from "./look"
+import { INK, LINE, PAPER, meta, title } from "./look"
 
 /** A few paragraphs, and everything about how they are set. */
 export type Essay = { width: number; size: number; lh: number; pad: number; justify: boolean }
@@ -36,4 +36,4 @@ const LONG =
 export const cut = (n: number, lines: number) => Array.from({ length: lines }, (_, i) => LONG.slice((i * n) % (LONG.length - n), ((i * n) % (LONG.length - n)) + n))
 
 export const HUNT = { long: { n: 48, lh: 1.25 }, short: { n: 26, lh: 1.8 } }
-export const huntInk = { ink: INK, grey: GREY }
+export const huntInk = { ink: INK, paper: PAPER }

@@ -92,9 +92,9 @@ export function NextLine() {
       }}
     >
       <LabStage>
-        <Artboard width={680} minHeight={300} label="一段文字">
+        <Artboard width={740} minHeight={300} label="一段文字">
           {on && !done ? (
-            <div style={{ color: huntInk.ink, fontSize: 14, lineHeight: lh, width: n * 14 + 16 }}>
+            <div style={{ color: huntInk.ink, fontSize: 14, lineHeight: lh, background: huntInk.paper, width: "100%", padding: "12px 16px", borderRadius: 12 }}>
               {cut(n, LINES).map((line, i) => (
                 <div key={i} style={{ whiteSpace: "nowrap" }}>
                   <button type="button" onClick={() => pick(i)} aria-label={`第 ${i + 1} 行开头`} style={{ font: "inherit", color: "inherit", padding: 0, cursor: "pointer" }}>

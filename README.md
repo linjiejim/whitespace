@@ -27,7 +27,7 @@ npm test           # 每节课的冒烟测试、设计守卫、对比度
 npm run audit      # 用真浏览器检查版面（先开着 npm run dev）
 ```
 
-课程页、实验外框和设计系统来自 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)。写课规范见 [docs/AUTHORING.md](docs/AUTHORING.md)。
+课程页、实验外框和设计系统来自 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)。写课规范见 [docs/AUTHORING.md](docs/AUTHORING.md)，正文里的数字和引用出自哪里见 [docs/SOURCES.md](docs/SOURCES.md)。
 
 ## 许可
 

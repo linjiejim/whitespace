@@ -77,7 +77,7 @@ export function recipeOn(sizes: number[]): Recipe {
 
 export function Ladder({ sizes }: { sizes: number[] }) {
   return (
-    <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginBottom: 14, color: INK, height: 64 }}>
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 18, marginBottom: 14, color: INK, height: 92, background: PAPER, border: `1px solid ${LINE}`, borderRadius: 12, padding: "0 24px 14px" }}>
       {sizes.map((s, i) => (
         <div key={i} style={{ textAlign: "center" }}>
           <div style={{ fontSize: s, lineHeight: 1, fontWeight: 600 }}>字</div>
