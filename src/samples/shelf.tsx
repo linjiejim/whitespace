@@ -1,3 +1,4 @@
+import { distinct } from "@/lab/measure"
 import { GLIDE, T } from "./parts"
 import { Hills } from "./exhibit"
 import { INK, LINE, PAPER, TINT, meta, title } from "./look"
@@ -15,15 +16,15 @@ export type Shelf = { grid: boolean; hero: Box; side: Box; goods: Box[] }
 
 export const shelfBad: Shelf = {
   grid: false,
-  hero: { x: 18, w: 377 },
-  side: { x: 419, w: 188 },
+  hero: { x: 18, w: 425 },
+  side: { x: 463, w: 149 },
   goods: [{ x: 27, w: 128 }, { x: 171, w: 143 }, { x: 325, w: 133 }, { x: 479, w: 121 }],
 }
 
 export const shelfMoves = {
   show: (s: Shelf) => void (s.grid = true),
-  hero: (s: Shelf) => void (s.hero = at(1, 8)),
-  side: (s: Shelf) => void (s.side = at(9, 4)),
+  hero: (s: Shelf) => void (s.hero = at(1, 9)),
+  side: (s: Shelf) => void (s.side = at(10, 3)),
   goods: (s: Shelf) => void (s.goods = [1, 4, 7, 10].map((c) => at(c, 3))),
   hide: (s: Shelf) => void (s.grid = false),
 }
@@ -46,15 +47,15 @@ const SWATCH = ["#D9C7B0", "#C9B06B", "#6F7A80", "#B9C4B2"]
 export function ShelfPage({ s }: { s: Shelf }) {
   const box = (b: Box, top: number, h: number): React.CSSProperties => ({ position: "absolute", left: b.x, width: b.w, top, height: h })
   return (
-    <div style={{ position: "relative", height: 392, background: PAPER, border: `1px solid ${LINE}`, borderRadius: 12, overflow: "hidden", transition: GLIDE }}>
-      <div data-k="hero" style={{ ...box(s.hero, 24, 180), borderRadius: 8, overflow: "hidden" }}><Hills h={180} /></div>
-      <div data-k="side" data-fill="" style={{ ...box(s.side, 24, 180), background: TINT, borderRadius: 8, padding: 16 }}>
+    <div style={{ position: "relative", height: 408, background: PAPER, border: `1px solid ${LINE}`, borderRadius: 12, overflow: "hidden", transition: GLIDE }}>
+      <div data-k="hero" style={{ ...box(s.hero, 24, 196), borderRadius: 8, overflow: "hidden" }}><Hills h={196} /></div>
+      <div data-k="side" data-fill="" style={{ ...box(s.side, 24, 196), background: TINT, borderRadius: 8, padding: 14 }}>
         <T s={title(17)}>春天的器皿</T>
         <T s={{ ...meta(13) }} style={{ marginTop: 6 }}>四位匠人，二十件新作，做完就没有了。</T>
         <T s={{ size: 13, weight: 500, color: "#FFFFFF", bg: INK, pad: [6, 12], radius: 6 }} style={{ display: "inline-block", marginTop: 14 }}>去看看</T>
       </div>
       {s.goods.map((b, i) => (
-        <div key={i} data-k={`g${i}`} style={box(b, 224, 144)}>
+        <div key={i} data-k={`g${i}`} style={box(b, 240, 144)}>
           <div style={{ height: 96, borderRadius: 8, background: SWATCH[i] }} />
           <T k={`n${i}`} s={{ size: 14, color: INK }} style={{ marginTop: 6 }}>{GOODS[i]}</T>
           <T k={`p${i}`} s={meta(13)}>{PRICE[i]}</T>
@@ -94,3 +95,6 @@ export function Shares({ cols, gutter, margin }: { cols: number; gutter: number;
     </div>
   )
 }
+
+/** Every left and right edge on the page, counting ones within a pixel and a half as the same. */
+export const edgesOf = (s: Shelf) => distinct([s.hero, s.side, ...s.goods].flatMap((b) => [b.x, b.x + b.w]))

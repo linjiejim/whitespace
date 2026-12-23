@@ -2,7 +2,9 @@
  * One picture per lesson: every widget as it opens, and every redesign at its last step, side by side. For looking a
  * lesson over at a glance. Needs `npm run dev`.
  *
- *   node scripts/shots.mjs principles/proximity principles/alignment [--dark] [--phone] [--out dir]
+ *   node scripts/shots.mjs principles/proximity principles/alignment [--dark] [--phone] [--steps] [--out dir]
+ *
+ * --steps shows a redesign at every step instead of only the last.
  *
  * Prints what a person can't see in a picture: page errors, and widgets wider than the page.
  */
@@ -41,15 +43,18 @@ async function shoot(key) {
     shots.push((await lab.screenshot()).toString("base64"))
     const steps = lab.getByRole("slider", { name: "第几步" })
     if (await steps.count()) {
-      await steps.fill(await steps.getAttribute("max"))
-      await page.waitForTimeout(2300)
-      shots.push((await lab.screenshot()).toString("base64"))
+      const last = Number(await steps.getAttribute("max"))
+      for (let n = flag("steps") ? 1 : last; n <= last; n++) {
+        await steps.fill(String(n))
+        await page.waitForTimeout(n === last ? 2300 : 900)
+        shots.push((await lab.screenshot()).toString("base64"))
+      }
     }
   }
   await page.close()
   const sheet = await context.newPage()
   await sheet.setViewportSize({ width: flag("phone") ? 1200 : 1500, height: 800 })
-  const width = flag("phone") ? 280 : 730
+  const width = flag("phone") ? 280 : flag("steps") ? 480 : 730
   await sheet.setContent(`<body style="margin:8px;background:#888;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start">${shots.map((s) => `<img style="width:${width}px" src="data:image/png;base64,${s}">`).join("")}</body>`)
   const file = path.join(out, `${key.replace("/", "-")}${flag("dark") ? "-dark" : ""}${flag("phone") ? "-phone" : ""}.png`)
   await sheet.screenshot({ path: file, fullPage: true })

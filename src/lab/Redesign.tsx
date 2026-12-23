@@ -1,6 +1,6 @@
 import * as React from "react"
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Pause, Play } from "lucide-react"
-import { Button, Lab, LabStage, prefersReducedMotion } from "jim-learn/kit/lab"
+import { Button, Lab, LabStage, Readout, prefersReducedMotion } from "jim-learn/kit/lab"
 import { IconButton } from "jim-learn/kit/ui"
 import { Artboard, type Guides } from "./Artboard"
 import { readBoard, type Reading } from "./measure"
@@ -88,7 +88,20 @@ function play(board: HTMLElement, from: Map<string, Snap>, scale: number, focus:
 /** How long a caption needs: about eight characters a second, never under 2.6 s. */
 const holdFor = (note: string) => Math.min(8000, Math.max(2600, 1200 + note.length * 125))
 
-export function Redesign<S>({ def, show = ALL_METRICS, guides = "none", hint }: { def: RedesignDef<S>; show?: Metric[]; guides?: Guides; hint?: React.ReactNode }) {
+export function Redesign<S>({
+  def,
+  show = ALL_METRICS,
+  guides = "none",
+  hint,
+  extra,
+}: {
+  def: RedesignDef<S>
+  show?: Metric[]
+  guides?: Guides
+  hint?: React.ReactNode
+  /** One more number, worked out from the version on show: its label and how to read it. */
+  extra?: { label: string; read: (s: S) => string }
+}) {
   const versions = React.useMemo(() => versionsOf(def), [def])
   const last = versions.length - 1
   const [at, setAt] = React.useState(0)
@@ -195,7 +208,11 @@ export function Redesign<S>({ def, show = ALL_METRICS, guides = "none", hint }: 
         />
         <SquintButton on={squint} onChange={setSquint} />
       </div>
-      <Readings reading={reading} before={first} original={at === 0} show={show} />
+      {(show.length > 0 || extra) && (
+        <Readings reading={reading} before={first} original={at === 0} show={show}>
+          {extra && <Readout label={extra.label} value={extra.read(versions[at])} sub={at === 0 ? "原稿" : `原稿 ${extra.read(versions[0])}`} />}
+        </Readings>
+      )}
     </Lab>
   )
 }

@@ -5,17 +5,17 @@ const def = defineRedesign<Exhibit>({
   title: "一页展览介绍，只改空白",
   width: PAGE.w,
   base: exhibitBad,
-  baseNote: "四边留得很少，还各不相同：上 9、右 6、下 4、左 11。字快掉出去了，像没印正。",
+  baseNote: "四边留得很少，还各不相同：上 9、右 6、左 11。字快掉出去了，像没印正。",
   steps: [
     { title: "四边一样", note: "四边都留 28。内容有了自己的范围，不再和纸边较劲。", focus: ["pic", "title", "text"], change: (s) => Object.assign(s, { top: 28, right: 28, bottom: 28, left: 28 }) },
     { title: "拉开图和字", note: "图和标题之间从 6 放到 28，和四边一样大。图是图，字是字。", focus: ["title"], change: (s) => void (s.air = 28) },
     { title: "字收窄一点", note: "正文不用撑满，右边留出一块。每行短了，读起来不累。", focus: ["text"], change: (s) => Object.assign(s, { textWidth: 270, gap: 16 }) },
-    { title: "四边再大些", note: "左右 40、上 40。东西一样多，页面却安静了，这种地方就叫版心。", change: (s) => Object.assign(s, { top: 40, left: 40, right: 40, bottom: 40 }) },
+    { title: "四边再大些", note: "左右 40、上 40。东西一样多，页面却安静了。", change: (s) => Object.assign(s, { top: 40, left: 40, right: 40, bottom: 40 }) },
   ],
   render: (s) => <ExhibitPage s={s} />,
 })
 
-export const MarginRedesign = () => <Redesign def={def} show={["gaps", "edges"]} />
+export const MarginRedesign = () => <Redesign def={def} show={[]} extra={{ label: "版心占整页", read: (s) => `${Math.round(inUse(s) * 100)}%` }} />
 
 export function MarginLab() {
   return (

@@ -1,5 +1,5 @@
 import { Readout, Redesign, Tuner, defineRedesign } from "@/lab"
-import { GRID, Shares, ShelfPage, colWidth, shelfBad, shelfMoves, type Shelf } from "@/samples/shelf"
+import { GRID, Shares, ShelfPage, colWidth, edgesOf, shelfBad, shelfMoves, type Shelf } from "@/samples/shelf"
 
 const def = defineRedesign<Shelf>({
   title: "六个方块，对到十二栏上",
@@ -8,15 +8,15 @@ const def = defineRedesign<Shelf>({
   baseNote: "六块东西各有各的宽度，上下两排的边谁也对不上谁。看着像差了一点，其实处处都差一点。",
   steps: [
     { title: "先画格子", note: "铺上十二栏，栏与栏隔 16，两边留 24。现在能看见每块差多少了。", change: shelfMoves.show },
-    { title: "大图", note: "大图占左边 8 栏，左边贴着第 1 栏，右边停在第 8 栏。", focus: ["hero"], change: shelfMoves.hero },
-    { title: "介绍", note: "介绍占剩下的 4 栏。8 加 4 正好 12，两块之间隔一个栏距。", focus: ["side"], change: shelfMoves.side },
-    { title: "四件商品", note: "每件 3 栏，四件 12 栏。第三件的右边，正好和大图右边差一栏的关系，上下有了照应。", focus: ["g0", "g1", "g2", "g3"], change: shelfMoves.goods },
+    { title: "大图", note: "大图占 9 栏，左边贴着第 1 栏，右边停在第 9 栏。", focus: ["hero"], change: shelfMoves.hero },
+    { title: "介绍", note: "介绍占剩下的 3 栏。9 加 3 正好 12，两块之间隔一个栏距。", focus: ["side"], change: shelfMoves.side },
+    { title: "四件商品", note: "每件 3 栏，四件 12 栏。第三件的右边对着大图的右边，第四件正好和介绍一样宽。", focus: ["g0", "g1", "g2", "g3"], change: shelfMoves.goods },
     { title: "收起格子", note: "格子是脚手架，搭完就拆。看不见它了，但看得出它在。", change: shelfMoves.hide },
   ],
   render: (s) => <ShelfPage s={s} />,
 })
 
-export const ColumnsRedesign = () => <Redesign def={def} show={["edges"]} />
+export const ColumnsRedesign = () => <Redesign def={def} show={[]} extra={{ label: "左右边一共", read: (s) => `${edgesOf(s).length} 条` }} />
 
 const divides = (n: number) => [2, 3, 4, 6].filter((k) => n % k === 0)
 
