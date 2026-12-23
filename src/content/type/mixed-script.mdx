@@ -1,0 +1,58 @@
+import { MixedLab, MixedRedesign, SpaceSorter } from "@/widgets/type/mixed-script"
+
+中文界面里很少只有中文：型号、单位、人名、数字夹在中间。这节课讲怎么让它们坐在一起不打架。
+
+## 看一遍
+
+<MixedRedesign />
+
+## 空多少
+
+W3C 的[中文排版需求](https://www.w3.org/TR/clreq/)写的是：汉字和西文、数字之间，用**不多于四分之一个汉字宽**的空。放在行首行尾时不用空。
+
+网上常把这叫「盘古之白」，有人手打空格来做。手打有两个问题：半角空格的宽度由字体决定，没法统一调；数据里多了空格，搜「用iPhone」会搜不到「用 iPhone」。
+
+现在可以交给浏览器：`text-autospace: normal`。Chrome 140、Safari 18.4、Firefox 145 起都[支持](https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-autospace)，已经手打了空格的地方不会再加一次。
+
+<MixedLab />
+
+## 用哪个字体
+
+中文字体里也带着字母和数字，多半只是配套，不够好看。常见做法是**西文字体写在前面，中文字体写在后面**：
+
+```css
+font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+```
+
+浏览器逐字去找：字母在第一个里找到了就用它；汉字找不到，往后用苹方。顺序反了，西文字体就永远轮不到。
+
+同样 16 px，字母看着比汉字小一圈，因为汉字撑满方块，小写字母只占中间一截。大标题里可以把西文放大 5% 左右，正文不用管。
+
+## 数字
+
+表格里的数字要一样宽，上下才对得齐。加一句 `font-variant-numeric: tabular-nums`，1 和 8 就占同样的地方了。
+
+<SpaceSorter />
+
+<Quiz
+  question="font-family 写成 “PingFang SC”, Inter 会怎样？"
+  options={["字母用 Inter，汉字用苹方", "字母也用苹方，Inter 永远用不上", "随机"]}
+  answer={1}
+  hints={["顺序就是优先级，先问苹方有没有这个字母。", "", "规则很确定：从左到右，谁先有就用谁。"]}
+  explain="苹方里带着整套字母和数字，每个字母在它那里都找得到，自然轮不到后面的 Inter。"
+/>
+
+<Quiz
+  question="用户昵称、标题存进数据库前，要不要自动在中英文之间插空格？"
+  options={["要，统一好看", "不要，数据原样存，显示的时候让 CSS 去空", "只给标题插"]}
+  answer={1}
+  hints={["改了别人写的内容，搜索、比对、复制出去都会对不上。", "", "标题也是数据，也会被搜索。"]}
+  explain="怎么显示是样式的事，不该写进数据。哪天觉得空太大，改一行 CSS 就行。"
+/>
+
+## 小结
+
+- 中西文之间空一点，不超过四分之一个字宽，交给 text-autospace。
+- 全角标点旁边不加空，百分号紧跟数字。
+- 西文字体写在中文字体前面，两边选同一类。
+- 要上下比较的数字，用等宽数字。
