@@ -29,9 +29,10 @@ export const textCss = (s: TextLook): React.CSSProperties => ({
   lineHeight: s.lh ?? 1.4,
   color: s.color,
   background: s.bg,
-  padding: s.pad ? `${s.pad[0]}px ${s.pad[1]}px` : undefined,
   borderRadius: s.radius,
-  border: s.border ? `1px solid ${s.border}` : undefined,
+  // only when set: React warns when a shorthand and a longhand (a sample's own paddingBottom) come and go together
+  ...(s.pad ? { padding: `${s.pad[0]}px ${s.pad[1]}px` } : {}),
+  ...(s.border ? { border: `1px solid ${s.border}` } : {}),
 })
 
 /** A piece of text in a sample. */

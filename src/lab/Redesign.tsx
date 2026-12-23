@@ -151,7 +151,7 @@ export function Redesign<S>({ def, show = ALL_METRICS, guides = "none", hint }: 
 
   return (
     <Lab title={def.title} hint={hint}>
-      <div className="min-h-24 px-4 py-3" aria-live="polite" aria-atomic="true">
+      <div className="min-h-28 px-4 py-3" aria-live="polite" aria-atomic="true">
         <p className="text-small font-medium text-muted-foreground">
           <span className="tabular">{name}</span>
           <span className="font-normal text-faint-foreground">　共 {last} 步</span>
@@ -195,7 +195,7 @@ export function Redesign<S>({ def, show = ALL_METRICS, guides = "none", hint }: 
         />
         <SquintButton on={squint} onChange={setSquint} />
       </div>
-      <Readings reading={reading} before={at > 0 ? first : null} show={show} />
+      <Readings reading={reading} before={first} original={at === 0} show={show} />
     </Lab>
   )
 }

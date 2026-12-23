@@ -37,6 +37,42 @@
     "约 39 分钟"
    ]
   },
+  "/learn/principles/proximity": {
+   "kicker": "四个原则 · 第 1 课",
+   "title": "亲密：近的就是一组",
+   "summary": "不加线、不加框，只靠距离就能让人看出谁和谁是一组。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/principles/alignment": {
+   "kicker": "四个原则 · 第 2 课",
+   "title": "对齐：少几条看不见的线",
+   "summary": "每样东西都该和别的东西对上。数一数一页有几条左边线。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/principles/repetition": {
+   "kicker": "四个原则 · 第 3 课",
+   "title": "重复：同类长一个样",
+   "summary": "按钮、标题、图标各用一套做法，页面自己就成了一家人。",
+   "meta": [
+    "入门",
+    "约 9 分钟"
+   ]
+  },
+  "/learn/principles/contrast": {
+   "kicker": "四个原则 · 第 4 课",
+   "title": "对比：要不同就大不同",
+   "summary": "14 和 15 放一起像手滑。要拉开，就拉到一眼看得出。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
   "/learn/grid": {
    "kicker": "第二阶段 · 版面",
    "title": "网格与留白",
