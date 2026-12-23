@@ -28,6 +28,69 @@
     "约 69 分钟"
    ]
   },
+  "/learn/systems/fewer-choices": {
+   "kicker": "设计系统里的七个想法 · 第 1 课",
+   "title": "少给选择",
+   "summary": "间距只留十几档，好看和一致都会变容易。为什么是 4 和 8 的倍数。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/systems/naming-values": {
+   "kicker": "设计系统里的七个想法 · 第 2 课",
+   "title": "给数值起名字",
+   "summary": "同一个灰色出现两百次，改的时候怎么办。变量分三层：原料、用途、组件。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/systems/color-roles": {
+   "kicker": "设计系统里的七个想法 · 第 3 课",
+   "title": "一个颜色一个用途",
+   "summary": "Radix 把一种颜色分成十二级，每一级都写明用在哪：底、边框、实心、文字。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/systems/consistent-not-uniform": {
+   "kicker": "设计系统里的七个想法 · 第 4 课",
+   "title": "一致，但不强求一样",
+   "summary": "同一件事用同一种做法；不同的事硬做成一样，反而更难用。",
+   "meta": [
+    "基础",
+    "约 9 分钟"
+   ]
+  },
+  "/learn/systems/primary-first": {
+   "kicker": "设计系统里的七个想法 · 第 5 课",
+   "title": "先主后次",
+   "summary": "一屏只有一个主角。其余的缩小、变淡，或者先收起来。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/systems/certainty": {
+   "kicker": "设计系统里的七个想法 · 第 6 课",
+   "title": "让人心里有数",
+   "summary": "点之前知道会发生什么，点之后知道发生了什么。Ant Design 说的「确定性」。",
+   "meta": [
+    "入门",
+    "约 9 分钟"
+   ]
+  },
+  "/learn/systems/linear-redesign": {
+   "kicker": "设计系统里的七个想法 · 第 7 课",
+   "title": "一次真实的改版",
+   "summary": "Linear 把每套主题的 98 个颜色变量减到 3 个，剩下的都算出来。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
   "/learn/principles": {
    "kicker": "第二阶段 · 版面",
    "title": "四个原则",
@@ -82,6 +145,42 @@
     "约 42 分钟"
    ]
   },
+  "/learn/grid/margins": {
+   "kicker": "网格与留白 · 第 1 课",
+   "title": "版心和边距",
+   "summary": "四边留多少、内容占多宽。同样的内容，边距一变气质就变。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/grid/columns": {
+   "kicker": "网格与留白 · 第 2 课",
+   "title": "分栏与格子",
+   "summary": "十二栏是怎么来的，栏、间隔和内容怎么对上。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/grid/one-grid": {
+   "kicker": "网格与留白 · 第 3 课",
+   "title": "同一个网格，多种排法",
+   "summary": "网格定死了，版面反而更自由：同样的内容排出四个样子。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/grid/to-mobile": {
+   "kicker": "网格与留白 · 第 4 课",
+   "title": "换到手机",
+   "summary": "不是缩小，是重排：谁先谁后，什么该收起，什么时候断开。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
   "/learn/type": {
    "kicker": "第二阶段 · 版面",
    "title": "文字和中文排版",
@@ -89,6 +188,51 @@
    "meta": [
     "5 节课",
     "约 50 分钟"
+   ]
+  },
+  "/learn/type/type-scale": {
+   "kicker": "文字和中文排版 · 第 1 课",
+   "title": "字号阶梯",
+   "summary": "一页三四种字号就够。相邻两档差多少，才看得出是两档。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/type/line-length": {
+   "kicker": "文字和中文排版 · 第 2 课",
+   "title": "行长和行高",
+   "summary": "一行太长，回头就找不到下一行。行越长，行高要越大。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/type/paragraphs": {
+   "kicker": "文字和中文排版 · 第 3 课",
+   "title": "段落与标题的距离",
+   "summary": "标题要离下面的正文近，离上面的远。只改两个数字，文章就分出了段。",
+   "meta": [
+    "入门",
+    "约 9 分钟"
+   ]
+  },
+  "/learn/type/cjk-punctuation": {
+   "kicker": "文字和中文排版 · 第 4 课",
+   "title": "中文标点",
+   "summary": "句号不能跑到行首，连着的标点要挤一挤。浏览器现在能帮你做多少。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/type/mixed-script": {
+   "kicker": "文字和中文排版 · 第 5 课",
+   "title": "中西混排",
+   "summary": "中文里夹着英文和数字：空多少，用哪个字体，为什么英文看着小一号。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
    ]
   },
   "/learn/color": {
@@ -100,6 +244,42 @@
     "约 42 分钟"
    ]
   },
+  "/learn/color/lightness": {
+   "kicker": "颜色与层次 · 第 1 课",
+   "title": "先看明暗",
+   "summary": "把彩色去掉还看得清主次，配色才算立住。同样「50% 亮」的黄和蓝差得远。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/color/contrast-ratio": {
+   "kicker": "颜色与层次 · 第 2 课",
+   "title": "看得清：对比度",
+   "summary": "4.5 比 1 是怎么算出来的，哪些字必须过，哪些情况这个数会骗人。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/color/one-accent": {
+   "kicker": "颜色与层次 · 第 3 课",
+   "title": "只用一个强调色",
+   "summary": "颜色一多就没有重点。红色留给危险，强调色留给能点的主角。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/color/depth": {
+   "kicker": "颜色与层次 · 第 4 课",
+   "title": "边框、阴影和深色模式",
+   "summary": "分层有三种办法：线、底色、阴影。深色模式不是把颜色反过来。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
   "/learn/feel": {
    "kicker": "第三阶段 · 交互",
    "title": "手感",
@@ -107,6 +287,33 @@
    "meta": [
     "3 节课",
     "约 32 分钟"
+   ]
+  },
+  "/learn/feel/targets": {
+   "kicker": "手感 · 第 1 课",
+   "title": "点得中，选得快",
+   "summary": "目标越大越近越好点，选项越多越难挑。亲手测一测自己的速度。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/feel/response-time": {
+   "kicker": "手感 · 第 2 课",
+   "title": "等多久算久",
+   "summary": "0.1 秒、1 秒、10 秒：同一个操作，配上不同的反馈，感觉完全不同。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/feel/five-states": {
+   "kicker": "手感 · 第 3 课",
+   "title": "一个界面有五种样子",
+   "summary": "空的、加载中、出错、只有一条、挤满了。设计稿常常只画了一种。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
    ]
   },
   "/learn/tasks": {
@@ -118,6 +325,33 @@
     "约 31 分钟"
    ]
   },
+  "/learn/tasks/forms": {
+   "kicker": "把事办完 · 第 1 课",
+   "title": "表单",
+   "summary": "标签放哪、什么时候报错、错了怎么说。同一张表，填完的时间能差一截。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/tasks/navigation": {
+   "kicker": "把事办完 · 第 2 课",
+   "title": "导航",
+   "summary": "我在哪，还能去哪，怎么回来。菜单藏起来和摆出来各要付什么代价。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/tasks/overlays": {
+   "kicker": "把事办完 · 第 3 课",
+   "title": "弹框、抽屉和菜单",
+   "summary": "打断一个人要有理由。什么时候该弹，什么时候该留在原地。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
   "/learn/finish": {
    "kicker": "第三阶段 · 交互",
    "title": "细节",
@@ -125,6 +359,33 @@
    "meta": [
     "3 节课",
     "约 31 分钟"
+   ]
+  },
+  "/learn/finish/motion": {
+   "kicker": "细节 · 第 1 课",
+   "title": "动效",
+   "summary": "动是为了说明东西从哪来、到哪去。多长、什么曲线，差一百毫秒就能感觉到。",
+   "meta": [
+    "基础",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/finish/writing": {
+   "kicker": "细节 · 第 2 课",
+   "title": "界面上的字",
+   "summary": "按钮写要做的事，报错写怎么办。改几个字，比改版面更管用。",
+   "meta": [
+    "入门",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/finish/accessibility": {
+   "kicker": "细节 · 第 3 课",
+   "title": "换个人也能用",
+   "summary": "只用键盘、放大两倍、听着用：把鼠标拿走，看看你的界面还剩下什么。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
    ]
   },
   "/learn/tokens": {
@@ -136,6 +397,42 @@
     "约 42 分钟"
    ]
   },
+  "/learn/tokens/values-to-variables": {
+   "kicker": "变量和组件 · 第 1 课",
+   "title": "把写死的值变成变量",
+   "summary": "从一个写满色号的按钮开始，一步步换成有名字的变量。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/tokens/five-themes": {
+   "kicker": "变量和组件 · 第 2 课",
+   "title": "一套底座，五种长相",
+   "summary": "纸刊、控制台、软糖、粗描边、高可读：同一套组件换五套主题，哪些能变，哪些不许变。",
+   "meta": [
+    "基础",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/tokens/component-api": {
+   "kicker": "变量和组件 · 第 3 课",
+   "title": "组件给别人用",
+   "summary": "该开放哪些选项，哪些不给。选项越多，做错的办法越多。",
+   "meta": [
+    "进阶",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/tokens/variants": {
+   "kicker": "变量和组件 · 第 4 课",
+   "title": "状态与变体",
+   "summary": "一个按钮有几种样子：类型乘大小乘状态，数出来会吓一跳。",
+   "meta": [
+    "进阶",
+    "约 10 分钟"
+   ]
+  },
   "/learn/pipeline": {
    "kicker": "第四阶段 · 设计工程化",
    "title": "让规矩守得住",
@@ -145,6 +442,42 @@
     "约 43 分钟"
    ]
   },
+  "/learn/pipeline/design-to-code": {
+   "kicker": "让规矩守得住 · 第 1 课",
+   "title": "从设计稿到代码",
+   "summary": "同一个东西在设计稿和代码里叫两个名字，就会越走越远。",
+   "meta": [
+    "进阶",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/pipeline/automated-checks": {
+   "kicker": "让规矩守得住 · 第 2 课",
+   "title": "让机器替你盯",
+   "summary": "写死的颜色、不够的对比度、过小的字：能写成测试的，就别靠人记。",
+   "meta": [
+    "进阶",
+    "约 11 分钟"
+   ]
+  },
+  "/learn/pipeline/upgrading": {
+   "kicker": "让规矩守得住 · 第 3 课",
+   "title": "改了上游，下游怎么办",
+   "summary": "十个项目用着同一套组件。怎么升级不出事，下游的好做法怎么收回来。",
+   "meta": [
+    "进阶",
+    "约 10 分钟"
+   ]
+  },
+  "/learn/pipeline/review-ai-ui": {
+   "kicker": "让规矩守得住 · 第 4 课",
+   "title": "审一份 AI 做的界面",
+   "summary": "看着像样，毛病都在固定的几个地方。拿一张清单逐条查。",
+   "meta": [
+    "进阶",
+    "约 12 分钟"
+   ]
+  },
   "/learn/cases": {
    "kicker": "改稿案例",
    "title": "六次改稿",
@@ -152,6 +485,60 @@
    "meta": [
     "6 节课",
     "约 79 分钟"
+   ]
+  },
+  "/learn/cases/article": {
+   "kicker": "六次改稿 · 第 1 课",
+   "title": "文章页",
+   "summary": "让人读得下去：行长、行高、标题的距离，还有该不该放侧栏。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/settings": {
+   "kicker": "六次改稿 · 第 2 课",
+   "title": "设置表单",
+   "summary": "三十个选项堆在一起，怎么分组、怎么说话、怎么保存。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/admin-list": {
+   "kicker": "六次改稿 · 第 3 课",
+   "title": "后台列表",
+   "summary": "每天要看几百行的人，需要的是扫得快，不是好看。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/product": {
+   "kicker": "六次改稿 · 第 4 课",
+   "title": "商品页",
+   "summary": "图、价格、规格、按钮抢成一团，先决定谁是主角。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/mobile-detail": {
+   "kicker": "六次改稿 · 第 5 课",
+   "title": "手机详情页",
+   "summary": "一只手、一块小屏：主按钮放哪，什么该收起。",
+   "meta": [
+    "基础",
+    "约 13 分钟"
+   ]
+  },
+  "/learn/cases/dashboard": {
+   "kicker": "六次改稿 · 第 6 课",
+   "title": "数据看板",
+   "summary": "十二张图等于没有图。先问看的人要做什么决定。",
+   "meta": [
+    "进阶",
+    "约 14 分钟"
    ]
   },
   "/glossary": {
