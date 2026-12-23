@@ -1,5 +1,6 @@
 import * as React from "react"
-import { ControlField, Lab, LabControls, LabNote, LabStage, Segmented, SliderField, SwitchField } from "jim-learn/kit/lab"
+import { ControlField, Lab, LabNote, LabStage, Segmented, SliderField, SwitchField } from "jim-learn/kit/lab"
+import { LabControls } from "./Controls"
 import { Artboard, useReading, type Guides } from "./Artboard"
 import type { Reading } from "./measure"
 import { Readings, type Metric } from "./Readings"

@@ -46,8 +46,9 @@ export function Artboard({
   const scale = Math.max(MIN_SCALE, Math.min(1, available / width))
   React.useLayoutEffect(() => onScale?.(scale), [scale, onScale])
   return (
-    // scrolls only when it has to: a scroll container clips shadows and fades its edge while pieces fly past it
-    <div ref={frame} className={cn("w-full", available / width < MIN_SCALE && "overflow-x-auto", className)}>
+    // scrolls only when it has to: a scroll container clips shadows and fades its edge while pieces fly past it.
+    // contain: the sample's width follows the frame's, so the frame's must never follow the sample's (it would flicker)
+    <div ref={frame} className={cn("w-full contain-inline-size", available / width < MIN_SCALE && "overflow-x-auto", className)}>
       <div className="relative mx-auto" style={{ width, minHeight, zoom: scale }} role="group" aria-label={label}>
         <div ref={boardRef} data-board className="text-left transition-[filter] duration-(--duration-slow)" style={{ colorScheme: "light", filter: squint ? "blur(5px)" : undefined }}>
           {children}
