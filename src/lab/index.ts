@@ -1,11 +1,13 @@
 /** Everything a lesson's widgets draw with: the kit's lab, plus this course's own pieces. */
 export * from "jim-learn/kit/lab"
 export * from "./Artboard"
+export * from "./color-math"
 export * from "./Compare"
 export * from "./Guess"
 export * from "./measure"
 export * from "./Readings"
 export * from "./Redesign"
+export * from "./Sorter"
 export * from "./Spot"
 export * from "./Tuner"
 export { trace } from "./colors"

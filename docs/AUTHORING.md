@@ -49,6 +49,7 @@
 | `Redesign` + `defineRedesign` | 改稿播放器 |
 | `Tuner` | 控件列表 + 样张 + 读数 + 一句点评，动手实验多半用它 |
 | `Spot` | 在一张样张上点出毛病，点中就说明，找全为止 |
+| `Sorter` | 一串情形逐个归类，当场说对错和理由 |
 | `Compare` | 左右两种做法 |
 | `Artboard`、`useReading`、`Readings` | 自己写实验时的画板、测量、读数 |
 

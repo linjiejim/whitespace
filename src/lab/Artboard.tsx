@@ -46,7 +46,8 @@ export function Artboard({
   const scale = Math.max(MIN_SCALE, Math.min(1, available / width))
   React.useLayoutEffect(() => onScale?.(scale), [scale, onScale])
   return (
-    <div ref={frame} className={cn("w-full overflow-x-auto", className)}>
+    // scrolls only when it has to: a scroll container clips shadows and fades its edge while pieces fly past it
+    <div ref={frame} className={cn("w-full", available / width < MIN_SCALE && "overflow-x-auto", className)}>
       <div className="relative mx-auto" style={{ width, minHeight, zoom: scale }} role="group" aria-label={label}>
         <div ref={boardRef} data-board className="text-left transition-[filter] duration-(--duration-slow)" style={{ colorScheme: "light", filter: squint ? "blur(5px)" : undefined }}>
           {children}
@@ -64,8 +65,8 @@ function GuideLayer({ guides, reading }: { guides: Guides; reading: Reading }) {
         reading.edges.map((x) => <span key={x} className="absolute inset-y-0 border-l border-dashed" style={{ left: x, borderColor: trace.edge }} />)}
       {guides === "gaps" &&
         reading.gapMarks.map((g, i) => (
-          <span key={i} className="absolute grid place-items-center" style={{ left: 0, right: 0, top: g.y, height: g.size, background: `color-mix(in oklab, ${trace.gap} 16%, transparent)` }}>
-            <span className="tabular rounded-xs bg-background px-1 text-caption font-medium" style={{ color: trace.gap }}>
+          <span key={i} className="absolute flex items-center" style={{ left: 0, right: 0, top: g.y, height: g.size, background: `color-mix(in oklab, ${trace.gap} 16%, transparent)` }}>
+            <span className="tabular ml-0.5 rounded-xs bg-background px-0.5 text-caption font-medium" style={{ color: trace.gap }}>
               {Math.round(g.size)}
             </span>
           </span>
