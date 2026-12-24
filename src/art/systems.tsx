@@ -1,35 +1,13 @@
-import { Arrow, Bar, Dot, INK, Line, Mark, Paper, Press, Rows, Word, catVar, trace } from "./parts"
+import { Arrow, Bar, Dot, INK, Line, Mark, Paper, Press, Rows, Word, type ChapterArt } from "jim-learn/kit/art"
+import { trace } from "@/lab/colors"
 
 const SCALE = [8, 12, 18, 28, 42, 64]
 
 /** Radix's twelve steps, as this drawing shows them: ten tints, then two that lean on the text colour. */
 const STEP = [0.05, 0.1, 0.17, 0.24, 0.32, 0.41, 0.52, 0.66, 1, 1]
 
-export const IDEAS = {
-  "start/first-fix": (
-    <>
-      <Paper x={26} y={24} w={112} h={132}>
-        <Bar x={48} y={36} w={68} h={7} tone="ink" color={catVar("red")} />
-        <Bar x={36} y={50} w={92} h={5} tone="mid" />
-        <Bar x={58} y={62} w={42} h={24} r={2} tone="ink" color={catVar("amber")} />
-        <Bar x={42} y={93} w={82} h={5} tone="mid" />
-        <Bar x={62} y={103} w={52} h={5} tone="mid" />
-        <Bar x={34} y={121} w={38} h={24} r={12} tone="ink" color={catVar("green")} />
-        <Bar x={80} y={116} w={52} h={20} r={1} tone="ink" color={catVar("blue")} />
-      </Paper>
-      <Arrow x={146} y={90} />
-      <Paper x={182} y={24} w={112} h={132}>
-        <Bar x={198} y={42} w={62} h={9} tone="ink" />
-        <Rows x={198} y={60} w={[80, 66]} />
-        <Rows x={198} y={90} w={[18, 18]} />
-        <Rows x={226} y={90} w={[40, 32]} tone="mid" />
-        <Press x={198} y={122} w={42} h={18} />
-        <Press x={246} y={122} w={32} h={18} kind="outline" />
-      </Paper>
-    </>
-  ),
-
-  "systems/fewer-choices": (
+export default {
+  "fewer-choices": (
     <>
       {SCALE.map((s, i) => {
         const x = 30 + SCALE.slice(0, i).reduce((a, b) => a + b, 0) + i * 18
@@ -44,7 +22,7 @@ export const IDEAS = {
     </>
   ),
 
-  "systems/naming-values": (
+  "naming-values": (
     <>
       <Line d="M104 90C120 90 116 44 132 44M104 90H132M104 90C120 90 116 136 132 136" tone="soft" />
       <Line d="M196 44H222M196 90H222M196 136H222" tone="soft" />
@@ -66,7 +44,7 @@ export const IDEAS = {
     </>
   ),
 
-  "systems/color-roles": (
+  "color-roles": (
     <>
       {Array.from({ length: 12 }, (_, i) => (
         <rect key={i} x={28 + i * 22} y={36} width={22} height={40} shapeRendering="crispEdges" fill={i < 9 ? trace.gap : `color-mix(in oklab, ${trace.gap} ${[80, 62, 34][i - 9]}%, ${INK})`} fillOpacity={STEP[i] ?? 1} />
@@ -93,7 +71,7 @@ export const IDEAS = {
     </>
   ),
 
-  "systems/consistent-not-uniform": (
+  "consistent-not-uniform": (
     <>
       <Paper x={22} y={34} w={84} h={112}>
         <Rows x={34} y={70} w={[60, 60, 44, 60, 30]} tone="faint" gap={13} />
@@ -118,7 +96,7 @@ export const IDEAS = {
     </>
   ),
 
-  "systems/primary-first": (
+  "primary-first": (
     <Paper x={52} y={20} w={216} h={140}>
       <Bar x={72} y={38} w={92} h={11} tone="ink" />
       <Rows x={72} y={60} w={[150, 128]} />
@@ -132,7 +110,7 @@ export const IDEAS = {
     </Paper>
   ),
 
-  "systems/certainty": (
+  certainty: (
     <>
       <Paper x={62} y={20} w={196} h={98}>
         <Bar x={80} y={36} w={84} h={9} tone="ink" />
@@ -153,7 +131,7 @@ export const IDEAS = {
     </>
   ),
 
-  "systems/linear-redesign": (
+  "linear-redesign": (
     <>
       {Array.from({ length: 98 }, (_, i) => (
         <circle key={i} cx={30 + (i % 14) * 12} cy={54 + Math.floor(i / 14) * 12} r={3.6} fill={i % 5 === 2 ? trace.type : INK} fillOpacity={0.12 + ((i * 37) % 11) * 0.05} />
@@ -164,4 +142,4 @@ export const IDEAS = {
       <Dot x={268} y={132} r={15} tone="ink" />
     </>
   ),
-}
+} satisfies ChapterArt

@@ -1,6 +1,5 @@
-import { Bar, Dot, INK, Line, Paper, Press, Rows, Word, catVar, trace } from "./parts"
-
-const range = (n: number) => Array.from({ length: n }, (_, i) => i)
+import { Bar, Dot, INK, Line, Paper, Press, Rows, Word, catVar, range, type ChapterArt } from "jim-learn/kit/art"
+import { trace } from "@/lab/colors"
 
 /** An iron kettle, side on: handle, lid, body, spout. */
 function Kettle({ x, y }: { x: number; y: number }) {
@@ -23,8 +22,8 @@ function Toggle({ x, y, on }: { x: number; y: number; on?: boolean }) {
   )
 }
 
-export const PRACTICE = {
-  "cases/article": (
+export default {
+  article: (
     <Paper x={64} y={12} w={192} h={156} r={4}>
       <Bar x={92} y={28} w={118} h={11} tone="ink" />
       <Bar x={92} y={46} w={54} h={5} tone="soft" />
@@ -35,7 +34,7 @@ export const PRACTICE = {
     </Paper>
   ),
 
-  "cases/settings": (
+  settings: (
     <>
       {[16, 78].map((y, g) => (
         <Paper key={y} x={66} y={y} w={188} h={56}>
@@ -52,7 +51,7 @@ export const PRACTICE = {
     </>
   ),
 
-  "cases/admin-list": (
+  "admin-list": (
     <Paper x={24} y={20} w={272} h={140}>
       <Rows x={40} y={33} w={[30]} tone="faint" />
       <Rows x={136} y={33} w={[26]} tone="faint" />
@@ -70,7 +69,7 @@ export const PRACTICE = {
     </Paper>
   ),
 
-  "cases/product": (
+  product: (
     <Paper x={26} y={20} w={268} h={140}>
       <path d="M26 28a8 8 0 0 1 8 -8H158V160H34a8 8 0 0 1 -8 -8Z" fill={catVar("amber")} fillOpacity={0.16} />
       <Kettle x={88} y={96} />
@@ -86,7 +85,7 @@ export const PRACTICE = {
     </Paper>
   ),
 
-  "cases/mobile-detail": (
+  "mobile-detail": (
     <Paper x={112} y={10} w={96} h={160} r={14}>
       <path d="M112 66V24a14 14 0 0 1 14 -14H194a14 14 0 0 1 14 14V66Z" fill={trace.good} fillOpacity={0.16} />
       <path d="M112 66L138 34L156 54L176 26L208 66Z" fill={trace.good} fillOpacity={0.55} />
@@ -104,7 +103,7 @@ export const PRACTICE = {
     </Paper>
   ),
 
-  "cases/dashboard": (
+  dashboard: (
     <Paper x={28} y={18} w={264} h={144}>
       <Bar x={44} y={34} w={46} h={5} tone="mid" />
       <Word x={44} y={71} size={28} weight={700}>
@@ -122,4 +121,4 @@ export const PRACTICE = {
       ))}
     </Paper>
   ),
-}
+} satisfies ChapterArt
