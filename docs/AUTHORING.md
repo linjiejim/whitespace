@@ -35,6 +35,14 @@
 - 声音文件名由音色和念的文字算出来，所以改了字没重录时，那一步没有声音、按阅读时间翻页，不会念出旧的话。`src/tests/voice.test.tsx` 会列出缺哪几句。
 - 整套换音色：改 `src/lab/voice.ts` 的 `VOICE`，重跑一遍。
 
+## 示意图
+
+- 每节课在章节页上是一张卡片，配一张图，画在 `src/site/art/`，按课的地址登记。漏画了 `src/tests/chapter.test.tsx` 会报。
+- 一张图只说这节课的那一个想法，不画界面截图。底子全是灰，只有一个颜色在讲话，用这个颜色在课里的含义（边线粉、间距蓝、文字紫、对比度橙、时间青，对错用绿和红）。讲颜色本身的课除外。
+- 用 `parts.tsx` 里的零件拼：纸 `Paper`、字行 `Rows`、按钮 `Press`、间距 `Gap`、线 `Line`。圆角、线宽、灰度都在零件里定好，别在图里另定一套。
+- 画布 320 × 180，四边留 16。颜色一律用主题变量，亮暗两种都看一眼。
+- 图里的数字和比例要是真的：标 32 的字就按 32 的比例画，和课里的样张对得上。
+
 ## 数字
 
 - 画面上的读数全部由 `src/lab/measure.ts` 从 DOM 量，不手写。正文引用时写法要经得起字体不同（「十来条」），或者只写样张里定死的值。
@@ -67,7 +75,7 @@
 
 ## 交课前
 
-- `npx tsc --noEmit`、`npx vitest run` 都过；新课要 `npm run og` 画分享卡。
+- `npx tsc --noEmit`、`npx vitest run` 都过；新课要画示意图（见「示意图」），再 `npm run og` 画分享卡。
 - 开着 `npm run dev` 跑 `npm run audit`（重叠、溢出）和 `node scripts/steady.mjs`、`node scripts/steady.mjs --phone`（把每个控件拨到两头，看版面会不会来回跳；顺便找没有底色的黑字）。
 - 动过字幕，跑 `npm run voice`（见「配音」），再把那几句听一遍。
 - `node scripts/shots.mjs <章/课> --steps` 把改稿的每一步拼成一张图，字幕和画面逐步对一遍。再加 `--dark --phone` 看一次。
