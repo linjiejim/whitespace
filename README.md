@@ -1,5 +1,7 @@
 # Whitespace
 
+**https://whitespace.linjiejim.com**
+
 交互式界面设计课：把一张难看的界面一步步改好，边改边学。间距、对齐、字号、颜色、交互和设计系统，每一步都能自己动手，读数当场从画面上量出来。
 
 名字的意思是「留白」：空出来的地方不是剩下的，是它让人看出谁和谁是一组、哪样东西要紧。
@@ -30,6 +32,12 @@ npm run voice      # 给新的和改过的字幕配音（要维护者的 MiniMax
 ```
 
 课程页、实验外框和设计系统来自 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)。写课规范见 [docs/AUTHORING.md](docs/AUTHORING.md)，正文里的数字和引用出自哪里见 [docs/SOURCES.md](docs/SOURCES.md)。
+
+## 部署
+
+推到 `main` 就上线：`.github/workflows/deploy.yml` 跑测试和构建，把 `dist/` 发到 GitHub Pages，地址 https://whitespace.linjiejim.com 。Pull request 上只跑检查，不发布。自定义域名、DNS（`CNAME whitespace → linjiejim.github.io.`）和 HTTPS 在仓库的 Pages 设置里配过一次，以后不用动。
+
+默认是纯本地模式：学习进度存在浏览器里，不显示登录入口。仓库变量 `VITE_ACCOUNT_BASE` 有值时，构建出来的页面才有登录。
 
 ## 许可
 
