@@ -4,6 +4,11 @@
 
 交互式界面设计课：把一张难看的界面一步步改好，边改边学。间距、对齐、字号、颜色、交互和设计系统，每一步都能自己动手，读数当场从画面上量出来。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+  <img alt="Whitespace 首页：左右两张活动卡片，字一样，左边难看右边好看，中间一个问号" src="docs/images/home-light.png">
+</picture>
+
 名字的意思是「留白」：空出来的地方不是剩下的，是它让人看出谁和谁是一组、哪样东西要紧。
 
 ## 每节课长什么样
@@ -16,6 +21,11 @@
 - 一节十分钟左右，两道小测；错误选项来自真实的误解。
 
 全课 48 节：好设计在想什么、版面、交互、设计工程化，最后是六个完整的改稿案例。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chapters-dark.png">
+  <img alt="首页的目录：每章一张卡片，一张示意图加一句话，鼠标指着的那张飘出这一章的关键词" src="docs/images/chapters-light.png">
+</picture>
 
 ## 运行
 
