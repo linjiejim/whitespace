@@ -67,6 +67,6 @@ describe("home page", () => {
   it("leads to the first lesson, and lists every chapter", () => {
     open()
     expect(screen.getByRole("link", { name: /开始第一课/ }).getAttribute("href")).toBe("/learn/start/first-fix")
-    for (const c of course.curriculum.CHAPTERS) expect(screen.getAllByRole("link", { name: c.title }).length).toBeGreaterThan(0)
+    for (const c of course.curriculum.CHAPTERS) expect(screen.getAllByRole("link").some((a) => a.getAttribute("href") === `/learn/${c.id}` && a.textContent?.includes(c.title)), c.title).toBe(true)
   })
 })
