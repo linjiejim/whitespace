@@ -26,6 +26,15 @@
 - 样张自己带底色。字别直接画在舞台上：课程切到深色时舞台是黑的，黑字就没了。
 - 标记：`data-k` 是会移动的零件，`data-t` 是要量的文字，`data-fill` 是算颜色的色块，`data-stack` 是要量间距的一列，靠右对齐的文字加 `data-right`。
 
+## 配音
+
+- 播放时念的就是字幕，念完一句画面才走下一步。所以字幕写成念得出口的短句，一句别超过两三个分句。
+- 字幕里有念不出来的东西（符号、代码里的名字、带逗号的大数、代表它自己的标点），给那一步加 `say` 写念法，原稿那句用 `baseSay`。画面上仍显示 `note`。
+- 改了字幕或 `say`，就要重录：`( set -a; source ~/jim-skills/.secrets/letpot-film-minimax.env; set +a; npm run voice )`。只录新的和改过的，没人用的旧文件自动删掉。
+- 念错了（多音字、英文），先改 `say` 换个说法；只是这一遍没念好，用 `npm run voice -- --again <文件名>` 重录。
+- 声音文件名由音色和念的文字算出来，所以改了字没重录时，那一步没有声音、按阅读时间翻页，不会念出旧的话。`src/tests/voice.test.tsx` 会列出缺哪几句。
+- 整套换音色：改 `src/lab/voice.ts` 的 `VOICE`，重跑一遍。
+
 ## 数字
 
 - 画面上的读数全部由 `src/lab/measure.ts` 从 DOM 量，不手写。正文引用时写法要经得起字体不同（「十来条」），或者只写样张里定死的值。
@@ -60,6 +69,7 @@
 
 - `npx tsc --noEmit`、`npx vitest run` 都过；新课要 `npm run og` 画分享卡。
 - 开着 `npm run dev` 跑 `npm run audit`（重叠、溢出）和 `node scripts/steady.mjs`、`node scripts/steady.mjs --phone`（把每个控件拨到两头，看版面会不会来回跳；顺便找没有底色的黑字）。
+- 动过字幕，跑 `npm run voice`（见「配音」），再把那几句听一遍。
 - `node scripts/shots.mjs <章/课> --steps` 把改稿的每一步拼成一张图，字幕和画面逐步对一遍。再加 `--dark --phone` 看一次。
 - 改过首页，跑 `node scripts/og-home.mjs` 重画站点分享图（底座的 `jim-learn-og site` 只认它自己的首页布局）。
 - 改过 jim-uiux 的主题，跑 `node scripts/skins.mjs <jim-uiux 目录>` 更新「五种长相」的取值。

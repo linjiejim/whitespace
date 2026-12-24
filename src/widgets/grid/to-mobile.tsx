@@ -15,7 +15,7 @@ const def = defineRedesign<Clinic>({
     { title: "要办的事提前", note: "页面一长，先后就要紧了。来的人多半是要约时间，把它提到介绍前面。", focus: ["slots"], change: (s) => void (s.taskFirst = true) },
     { title: "收起导航", note: "六个链接放不下，收进「菜单」。常去的地方正文里还有。", focus: ["menu"], change: (s) => void (s.menu = true) },
     { title: "按钮做大", note: "时间从一排小字变成两列大格子，高 46，手指一按就中。", focus: ["slots"], change: (s) => void (s.tall = true) },
-    { title: "主按钮跟着走", note: "「约 14:00」固定在屏幕底下，滑到哪都在拇指边上。", focus: ["bar"], change: (s) => void (s.pinned = true) },
+    { title: "主按钮跟着走", note: "「约 14:00」固定在屏幕底下，滑到哪都在拇指边上。", say: "「约十四点」这个按钮固定在屏幕底下，滑到哪都在拇指边上。", focus: ["bar"], change: (s) => void (s.pinned = true) },
   ],
   render: (s) => <ClinicPhone s={s} />,
 })

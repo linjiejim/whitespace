@@ -10,7 +10,8 @@
     "test": "vitest run",
     "dev:account": "jim-learn-account vite",
     "audit": "jim-learn-audit",
-    "og": "jim-learn-og cards"
+    "og": "jim-learn-og cards",
+    "voice": "python3 scripts/voice/build.py"
   },
   "private": true,
   "type": "module",

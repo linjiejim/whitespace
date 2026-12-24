@@ -11,7 +11,7 @@ const def = defineRedesign<Variants>({
     { title: "抽出共同的", note: "圆角、字重、排列方式每种都一样，抽成一份。规则数没少，但每条短了，改圆角只改一处。", change: (s) => Object.assign(s, structuredClone(VARIANTS.base)) },
     { title: "种类和大小分开", note: "种类只管颜色，大小只管尺寸，互不相干。4 乘 3 变成 4 加 3：从 12 份变成 7 份。", change: (s) => Object.assign(s, structuredClone(VARIANTS.axes)) },
     { title: "状态写成规律", note: "停用、焦点每种按钮都一样，写一次。悬停跟着种类走，只写颜色那一点差别。", change: (s) => Object.assign(s, structuredClone(VARIANTS.states)) },
-    { title: "交给类型", note: "用 cva 这类小工具把它们拼起来，顺便得到类型。名字打错，不用等到上线才发现。", change: (s) => Object.assign(s, structuredClone(VARIANTS.types)) },
+    { title: "交给类型", note: "用 cva 这类小工具把它们拼起来，顺便得到类型。名字打错，不用等到上线才发现。", say: "用 C V A 这类小工具把它们拼起来，顺便得到类型。名字打错，不用等到上线才发现。", change: (s) => Object.assign(s, structuredClone(VARIANTS.types)) },
   ],
   render: (s) => <CodeBox lines={s.code} />,
 })

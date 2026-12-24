@@ -8,9 +8,9 @@ const def = defineRedesign<Letter>({
   base: { width: 288, size: 16, breaks: "anywhere", squeeze: false, text: TYPED },
   baseNote: "半角标点，三种引号，省略号是三个点。换行也没人管，冒号、句点随时可能跑到行首。",
   steps: [
-    { title: "换成中文标点", note: "全角的「，。：」，引号统一成一种，省略号占两格。字和字之间有了呼吸。", change: (s) => void (s.text = PROPER) },
+    { title: "换成中文标点", note: "全角的「，。：」，引号统一成一种，省略号占两格。字和字之间有了呼吸。", say: "全角的逗号、句号、冒号，引号统一成一种，省略号占两格。字和字之间有了呼吸。", change: (s) => void (s.text = PROPER) },
     { title: "避头尾", note: "标点不站行首，前引号不留行尾。该换行的地方往前挪一两个字。", change: (s) => void (s.breaks = "strict") },
-    { title: "挤一挤", note: "「。」和后引号连着时，中间那半格空挤掉。连着的几处都收紧了，句子读着不断气。", change: (s) => void (s.squeeze = true) },
+    { title: "挤一挤", note: "「。」和后引号连着时，中间那半格空挤掉。连着的几处都收紧了，句子读着不断气。", say: "句号和后引号连着时，中间那半格空挤掉。连着的几处都收紧了，句子读着不断气。", change: (s) => void (s.squeeze = true) },
   ],
   render: (s) => <Passage s={s} text={s.text} />,
 })

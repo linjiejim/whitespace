@@ -8,6 +8,7 @@ const def = defineRedesign<SignForm>({
   width: 420,
   base: signBad,
   baseNote: "填过的格子只剩内容：「7」是什么？「1380000」又是什么？出错了只说「校验未通过」，不说是哪个。",
+  baseSay: "填过的格子只剩内容：一个「七」，是什么？一串「一三八零零零零」，又是什么？出错了只说「校验未通过」，不说是哪个。",
   steps: [
     { title: "标签放外面", note: "标签搬到框的上面，填完还看得见。写在框里的提示，一打字就没了。", focus: ["age", "phone"], change: (s) => void (s.labels = "above") },
     { title: "少问几个", note: "邮箱、住址、从哪听说，报名用不着，先不问。八个问题剩五个。", change: (s) => void (s.fields = "needed") },

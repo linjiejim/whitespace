@@ -7,7 +7,7 @@ const def = defineRedesign<Mixed>({
   base: mixedBad,
   baseNote: "半角逗号句号、缩写单位、衬线字母，和中文挤成一团。每处都小，合起来就是「没排过版」。",
   steps: [
-    { title: "标点和单位", note: "中文句子用全角的「，。」，单位能写中文就写中文：30h 变 30 小时。", change: (s) => void (s.text = "clean") },
+    { title: "标点和单位", note: "中文句子用全角的「，。」，单位能写中文就写中文：30h 变 30 小时。", say: "中文句子用全角的逗号和句号，单位能写中文就写中文：30 后面跟个字母 h，变成 30 小时。", change: (s) => void (s.text = "clean") },
     { title: "字体配对", note: "中文是黑体，西文也换成无衬线的。原来的衬线字母像从别处粘过来的。", change: (s) => void (s.face = "sans") },
     { title: "留一条缝", note: "中文和西文之间空 0.2 个字宽。看得出分开，又不像断句。", change: (s) => void (s.gap = 0.2) },
   ],

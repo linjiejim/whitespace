@@ -1,16 +1,18 @@
 import * as React from "react"
-import { ChevronLeft, ChevronRight, Eye, EyeOff, Pause, Play } from "lucide-react"
-import { Button, Lab, LabStage, Readout, prefersReducedMotion } from "jim-learn/kit/lab"
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Pause, Play, Volume2, VolumeX } from "lucide-react"
+import { Button, Lab, LabContext, LabStage, Readout, prefersReducedMotion } from "jim-learn/kit/lab"
 import { IconButton } from "jim-learn/kit/ui"
 import { Artboard, type Guides } from "./Artboard"
 import { slide, snapshot, type Snap } from "./flip"
 import { readBoard, type Reading } from "./measure"
 import { ALL_METRICS, Readings, type Metric } from "./Readings"
+import { prepare, rewind, speak, useMuted } from "./voice"
 
 /*
  * The course's signature piece: one sample, changed one step at a time. Each step is a small edit to the state the
  * step before left behind, with one line saying what changed and why; pieces slide from where they were to where
- * they are now, and the numbers underneath are measured off the page again.
+ * they are now, and the numbers underneath are measured off the page again. Played, a voice reads the line and the next
+ * step waits for it; muted, or with no sound to be had, each step stays as long as its line takes to read.
  */
 
 export type RedesignStep<S> = {
@@ -18,6 +20,8 @@ export type RedesignStep<S> = {
   title: string
   /** What changed and why, one or two short sentences. */
   note: string
+  /** The words the voice says, where the note has something in it that can't be read aloud: a symbol, a name in code. */
+  say?: string
   /** data-k of the pieces to point at. */
   focus?: string[]
   change: (s: S) => void
@@ -29,12 +33,20 @@ export type RedesignDef<S> = {
   width: number
   base: S
   baseNote: string
+  /** What the voice says for `baseNote`, as a step's `say`. */
+  baseSay?: string
   steps: RedesignStep<S>[]
   render: (s: S) => React.ReactNode
 }
 
-/** Types a redesign's steps from its base. */
-export const defineRedesign = <S,>(def: RedesignDef<S>) => def
+/** Every redesign loaded so far. The voice script and its test read the captions from here. */
+export const redesigns: RedesignDef<any>[] = []
+
+/** Types a redesign's steps from its base, and lists it for the voice-over. */
+export const defineRedesign = <S,>(def: RedesignDef<S>) => {
+  redesigns.push(def)
+  return def
+}
 
 /** Every version, the original first: each step edits a copy of the one before. */
 export function versionsOf<S>(def: RedesignDef<S>): S[] {
@@ -46,6 +58,9 @@ export function versionsOf<S>(def: RedesignDef<S>): S[] {
   }
   return out
 }
+
+/** What the voice says at each version, the original first. */
+export const saidIn = <S,>(def: RedesignDef<S>) => [def.baseSay ?? def.baseNote, ...def.steps.map((s) => s.say ?? s.note)]
 
 /** How long a caption needs: about eight characters a second, never under 2.6 s. */
 const holdFor = (note: string) => Math.min(8000, Math.max(2600, 1200 + note.length * 125))
@@ -78,6 +93,13 @@ export function Redesign<S>({
   const before = React.useRef<Map<string, Snap> | null>(null)
   const step = at > 0 ? def.steps[at - 1] : null
   const note = step ? step.note : def.baseNote
+  const said = React.useMemo(() => saidIn(def), [def])
+  const [muted, setMuted] = useMuted()
+  /** A line whose clip would not play: it is shown for as long as it takes to read. */
+  const [silent, setSilent] = React.useState<string | null>(null)
+  /** Held in the middle of a line, which playing goes on with. */
+  const [midway, setMidway] = React.useState(false)
+  const voiced = !muted && silent !== said[at]
 
   const go = React.useCallback(
     (n: number) => {
@@ -87,6 +109,11 @@ export function Redesign<S>({
     },
     [last],
   )
+
+  const hold = React.useCallback(() => {
+    setPlaying(false)
+    setMidway(true)
+  }, [])
 
   // every version is laid out once, unseen, to know how much room the tallest one takes
   React.useLayoutEffect(() => {
@@ -107,26 +134,40 @@ export function Redesign<S>({
 
   React.useEffect(() => {
     if (!playing) return
+    const next = () => (at >= last ? setPlaying(false) : go(at + 1))
+    if (voiced) {
+      const stop = speak(said[at], { done: next, failed: () => setSilent(said[at]), taken: hold })
+      if (at < last) prepare(said[at + 1])
+      return stop
+    }
     if (at >= last) return setPlaying(false)
-    const t = setTimeout(() => go(at + 1), holdFor(note))
+    const t = setTimeout(next, holdFor(note))
     return () => clearTimeout(t)
-  }, [playing, at, last, note, go])
+  }, [playing, at, last, note, go, voiced, said, hold])
 
   const jump = (n: number) => {
     setPlaying(false)
+    setMidway(false)
+    rewind(hold)
     go(n)
   }
+  const ended = at >= last && !(midway && !muted)
   const toggle = () => {
-    if (playing) return setPlaying(false)
-    // from the end, start over; from anywhere else, the next step comes at once
-    go(at >= last ? 0 : at + 1)
+    if (playing) return hold()
+    // from the end, start over; from anywhere else the voice says the line on show, or without it the next step comes at once
+    if (ended) go(0)
+    else if (muted) go(at + 1)
+    setMidway(false)
+    setSilent(null)
     setPlaying(true)
   }
   const name = at === 0 ? "原稿" : `第 ${at} 步 · ${step!.title}`
 
   return (
     <Lab title={def.title} hint={hint}>
-      <div className="min-h-28 px-4 py-3" aria-live="polite" aria-atomic="true">
+      {playing && voiced && <WhenOffScreen then={hold} />}
+      {/* a screen reader keeps quiet while the voice reads the same line */}
+      <div className="min-h-28 px-4 py-3" aria-live={playing && voiced ? "off" : "polite"} aria-atomic="true">
         <p className="text-small font-medium text-muted-foreground">
           <span className="tabular">{name}</span>
           <span className="font-normal text-faint-foreground">　共 {last} 步</span>
@@ -151,10 +192,13 @@ export function Redesign<S>({
         </IconButton>
         <Button variant="primary" size="sm" onClick={toggle} className="min-w-20">
           {playing ? <Pause /> : <Play />}
-          {playing ? "暂停" : at >= last ? "重播" : "播放"}
+          {playing ? "暂停" : ended ? "重播" : "播放"}
         </Button>
         <IconButton label="下一步" size="icon-sm" variant="secondary" disabled={at === last} onClick={() => jump(at + 1)}>
           <ChevronRight />
+        </IconButton>
+        <IconButton label={muted ? "打开讲解声音" : "静音"} size="icon-sm" variant="ghost" onClick={() => setMuted(!muted)}>
+          {muted ? <VolumeX /> : <Volume2 />}
         </IconButton>
         <input
           type="range"
@@ -177,6 +221,15 @@ export function Redesign<S>({
       )}
     </Lab>
   )
+}
+
+/** Inside a Lab: calls `then` when it is scrolled away, so a voice doesn't go on with nothing to look at. */
+function WhenOffScreen({ then }: { then: () => void }) {
+  const { inView } = React.useContext(LabContext)
+  React.useEffect(() => {
+    if (!inView) then()
+  }, [inView, then])
+  return null
 }
 
 /** The squint test: blur the picture and see what still stands out. Every sample in the course has one. */

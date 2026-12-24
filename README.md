@@ -9,6 +9,7 @@
 - **改稿动画**：同一张样张分几步变好，每步只动一样东西，写明为什么。
 - **自己动手**：滑块和开关直接改样张，旁边一行字说现在还差在哪。
 - **读数是量出来的**：几种字号、几条边线、几种间距、几种颜色、最低对比度，都从页面上现场测，不是手写的。
+- **有声讲解**：播放改稿动画时逐句念出来，念完才走下一步；能静音，静音时按阅读时间翻页。
 - **眯眼看**：把画面看模糊，检查最显眼的是不是最要紧的。
 - 一节十分钟左右，两道小测；错误选项来自真实的误解。
 
@@ -25,6 +26,7 @@ npm run dev        # http://localhost:5297
 npm run build      # 类型检查 + 打包到 dist/
 npm test           # 每节课的冒烟测试、设计守卫、对比度
 npm run audit      # 用真浏览器检查版面（先开着 npm run dev）
+npm run voice      # 给新的和改过的字幕配音（要维护者的 MiniMax 密钥）
 ```
 
 课程页、实验外框和设计系统来自 [jim-learn/kit](https://github.com/linjiejim/jim-learn/blob/main/docs/kit.md)。写课规范见 [docs/AUTHORING.md](docs/AUTHORING.md)，正文里的数字和引用出自哪里见 [docs/SOURCES.md](docs/SOURCES.md)。

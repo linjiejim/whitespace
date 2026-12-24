@@ -10,7 +10,7 @@ const def = defineRedesign<Board>({
   steps: [
     { title: "先写问题", note: "标题换成他每周真要回答的事：生意怎么样，下周备多少货。答不了这两问的图，都是候选要删的。", focus: ["head"], change: (s) => void (s.ask = true) },
     { title: "十二张留五样", note: "三个数、一张走势、一张构成。坪效、人效他从来没用来做过决定，放到月报里。", change: (s) => { s.count = 4 } },
-    { title: "数字要有比较", note: "18,240 是多是少？加上「比上周多 6%」才有意思。差评不写比例，写说了什么。", focus: ["n0", "n1", "n2"], change: (s) => void (s.compare = true) },
+    { title: "数字要有比较", note: "18,240 是多是少？加上「比上周多 6%」才有意思。差评不写比例，写说了什么。", say: "一万八千二百四十是多是少？加上「比上周多 6%」才有意思。差评不写比例，写说了什么。", focus: ["n0", "n1", "n2"], change: (s) => void (s.compare = true) },
     { title: "饼换成条", note: "饼图要来回对颜色和图例，第二大的是谁还看不准。换成横条，从大到小排，字就写在旁边。", focus: ["share"], change: (s) => void (s.pie = false) },
     { title: "颜色只用来说话", note: "柱子原来一天一个颜色，没有意思。改成两种：这周深，上周浅。", focus: ["bars"], change: (s) => void (s.colors = false) },
     { title: "一个大，其余小", note: "本周总额放到 38。推门进来瞥一眼，要的就是这个数。", focus: ["n0"], change: (s) => void (s.big = true) },
