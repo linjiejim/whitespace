@@ -114,3 +114,13 @@ export const signupMoves = {
     s.card.pad = 32
   },
 }
+
+/** The six moves in the order the first lesson and the home page make them. */
+export const signupSteps: { title: string; change: (s: Signup) => void }[] = [
+  { title: "亲密", change: signupMoves.group },
+  { title: "对齐", change: signupMoves.align },
+  { title: "对比", change: signupMoves.scale },
+  { title: "颜色", change: signupMoves.colour },
+  { title: "重复", change: signupMoves.repeat },
+  { title: "留白", change: signupMoves.breathe },
+]

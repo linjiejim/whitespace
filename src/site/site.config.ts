@@ -12,7 +12,7 @@ export const SITE = {
   origin: "https://whitespace.linjiejim.com",
   title: "Whitespace · 交互式界面设计课",
   description: "Whitespace：把一张难看的界面一步步改好，边改边学界面设计。间距、对齐、字号、颜色、交互和设计系统，每一步都能自己动手，读数当场量给你看。",
-  /** 1200 × 630, made by `npx jim-learn-og site` */
+  /** 1200 × 630, made by `node scripts/og-home.mjs` */
   image: "/og.png",
   /** Prefix for localStorage / sessionStorage keys ("whitespace:done"), so courses on one origin never mix. */
   storageKey: "whitespace",

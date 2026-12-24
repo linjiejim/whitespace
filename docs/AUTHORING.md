@@ -61,5 +61,6 @@
 - `npx tsc --noEmit`、`npx vitest run` 都过；新课要 `npm run og` 画分享卡。
 - 开着 `npm run dev` 跑 `npm run audit`（重叠、溢出）和 `node scripts/steady.mjs`、`node scripts/steady.mjs --phone`（把每个控件拨到两头，看版面会不会来回跳；顺便找没有底色的黑字）。
 - `node scripts/shots.mjs <章/课> --steps` 把改稿的每一步拼成一张图，字幕和画面逐步对一遍。再加 `--dark --phone` 看一次。
+- 改过首页，跑 `node scripts/og-home.mjs` 重画站点分享图（底座的 `jim-learn-og site` 只认它自己的首页布局）。
 - 改过 jim-uiux 的主题，跑 `node scripts/skins.mjs <jim-uiux 目录>` 更新「五种长相」的取值。
 - 新建章节目录后重启开发服务器，不然 Tailwind 扫不到新目录里的类名。
