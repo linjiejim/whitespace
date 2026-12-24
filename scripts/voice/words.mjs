@@ -6,7 +6,8 @@
 import { globSync } from "node:fs"
 import { createServer } from "vite"
 
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } })
+// a cache of its own: sharing the dev server's would rewrite the modules it is serving
+const vite = await createServer({ cacheDir: ".cache/vite-voice", server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } })
 const { redesigns, saidIn } = await vite.ssrLoadModule("/src/lab/Redesign.tsx")
 const { clipName } = await vite.ssrLoadModule("/src/lab/voice.ts")
 const out = []

@@ -51,7 +51,8 @@ export default defineConfig({
   ],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   // strict: the share-card and audit scripts expect this port, and a second course's dev server must not take it
-  server: { port: SITE.devPort, strictPort: true },
+  // other branches checked out under .claude/ are not this site: a tsconfig written there would reload it
+  server: { port: SITE.devPort, strictPort: true, watch: { ignored: ["**/.claude/**"] } },
   test: {
     environment: "jsdom",
     setupFiles: ["jim-learn/kit/testing/setup"],
